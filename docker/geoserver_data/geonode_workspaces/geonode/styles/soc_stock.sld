@@ -3,7 +3,7 @@
   <NamedLayer>
     <Name>soc_stock</Name>
     <UserStyle>
-      <Title>Soil Organic Carbon (SOC_stock) ('mg.ha^-1')</Title>
+      <Title>Soil Organic Carbon (SOC_stock) </Title>
       <FeatureTypeStyle>    
 		    <Rule>
           <Name>Degraded equivalence</Name>

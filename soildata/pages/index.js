@@ -12,13 +12,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Card } from 'primereact/card';
 import Image from 'next/image';
 import profileIMG from '../public/img/soil_profile.png'
-import toolsIMG from '../public/img/tools.jpg';
 import indicatorIMG from '../public/img/soil_indicators.png';
 import taxonomiesIMG from '../public/img/taxonomies.jpg';
 import uploadIMG from '../public/img/upload.png';
 import ptfIMG from '../public/img/ptf.png';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import UserService from '../service/user';
 import { useRouter } from 'next/router';
 
@@ -40,10 +38,6 @@ const Home = () => {
   const headerD = (
     <Image alt="Taxonomies" className="w-full" style="height: 200px;" src={taxonomiesIMG} />
   );
-  const headerE = (
-    <Image alt="Tools" className="w-full" style="height: 200px;" src={toolsIMG} />
-  );
-
   const headerF = (
     <Image alt="Tools" className="w-full" style="height: 200px;" src={ptfIMG} />
   );
@@ -69,12 +63,6 @@ const Home = () => {
   const footerD = (
     <div className="text-overflow-ellipsis">
       {t('SIS_BACKOFFICE_TAXONOMY')}  
-    </div>
-  );
-
-  const footerE = (
-    <div className=" text-overflow-ellipsis">
-        {t('SIS_BACKOFFICE_CONFIGURE')} 
     </div>
   );
 
@@ -124,9 +112,6 @@ const Home = () => {
           </Card>
           <Card  title={t('TAXONOMIES_TITLE')} footer={footerD} header={headerD} 
             className="w-20rem h-40rem cursor-pointer" onClick={ () => router.push(`/taxonomy`)}>
-          </Card>
-          <Card  title={t('CONFIGURE_TITLE')} footer={footerE} header={headerE} 
-            className="w-20rem h-40rem cursor-pointer" onClick={ () => router.push(`/configure`)}>
           </Card>
           <Card  title={t('HYDRO_PTF_TITLE')} footer={footerF} header={headerF} 
             className="w-20rem h-40rem cursor-pointer" onClick={ () => router.push(`/hydroptf`)}>

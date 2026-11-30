@@ -38,7 +38,7 @@
           </PointSymbolizer>
         </Rule>
 	      <Rule>
-          <Name>Potential enrichment (Verify with EFAs)</Name>
+          <Name>Potential enrichment (Verify Enrichment Factor for Arsenic)</Name>
           <Filter xmlns="http://www.opengis.net/ogc">
               <PropertyIsGreaterThan>
                 <PropertyName>value</PropertyName>

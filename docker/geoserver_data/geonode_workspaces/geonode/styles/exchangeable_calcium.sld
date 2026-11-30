@@ -3,7 +3,7 @@
   <NamedLayer>
     <Name>exchangeable_calcium</Name>
     <UserStyle>
-      <Title>Exchangeable Calcium - Ca++ (cmol/Kg)</Title>
+      <Title>Exchangeable Calcium - Exch Ca++ (cmol/Kg)</Title>
       <FeatureTypeStyle>
         <Rule>
           <Name>Low</Name>

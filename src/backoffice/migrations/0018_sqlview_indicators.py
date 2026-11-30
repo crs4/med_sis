@@ -12,7 +12,7 @@ DROP VIEW IF EXISTS available_phosphorus_content CASCADE;
 --2.1) Available Phosphorus content for fine textured soils (mg/Kg)
 CREATE OR REPLACE VIEW available_phosphorus_content_fine_texture AS
   SELECT a.id, a.point_id, a.point_type, a.date, a.upper, a.lower, a.survey_m_id, a.horizon, a.project,
-    a.texture, 
+    a.texture_id, 
     a.met_p_cont_id AS method,
     a.p_cont AS value, 
     'mg/Kg' as unit, 
@@ -25,7 +25,7 @@ ALTER VIEW IF EXISTS available_phosphorus_content_fine_texture OWNER TO backoffi
 --2.2) Available Phosphorus content for fine textured soils (mg/Kg)
 CREATE OR REPLACE VIEW available_phosphorus_content_medium_texture AS
   SELECT a.id, a.point_id, a.point_type, a.date, a.upper, a.lower, a.survey_m_id, a.horizon, a.project,
-    a.texture, 
+    a.texture_id, 
     a.met_p_cont_id AS method,
     a.p_cont AS value, 
     'mg/Kg' as unit, 
@@ -38,7 +38,7 @@ ALTER VIEW IF EXISTS available_phosphorus_content_medium_texture OWNER TO backof
 --2.3) Available Phosphorus content for fine textured soils (mg/Kg)
 CREATE OR REPLACE VIEW available_phosphorus_content_light_texture AS
   SELECT a.id, a.point_id, a.point_type, a.date, a.upper, a.lower, a.survey_m_id, a.horizon, a.project,
-    a.texture, 
+    a.texture_id, 
     a.met_p_cont_id AS method,
     a.p_cont AS value, 
     'mg/Kg' as unit, 
@@ -61,7 +61,7 @@ DROP VIEW IF EXISTS available_phosphorus_content_light_texture CASCADE;
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('backoffice', '0006_hydroptftrainingset_and_more'),
+        ('backoffice', '0017_observationproceduremapping'),
     ]
 
     operations = [

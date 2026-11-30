@@ -13,7 +13,7 @@ DOCUMENTS=(
   "manuals/MED-SIS-Manual-Generic_User.pdf|MED-SIS Manual for Generic User"
   "manuals/MED-SIS-Manual-Administrators.pdf|MED-SIS Manual for Administrators"
   "manuals/MED-SIS-Manual-Data_Managers.pdf|MED-SIS Manual for Data Managers"
-  "manuals/MED-SIS-Manual-ISO_28258|MED-SIS Manual Interoperability and ISO 28258"
+  "manuals/MED-SIS-Manual-ISO_28258.pdf|MED-SIS Manual Interoperability and ISO 28258"
   "manuals/MED-SIS-Manual-Point_Soil_Data_Template_Guidelines.pdf|MED-SIS Point Soil Data XLSx Template Guidelines"
   "manuals/MED-SIS-Manual-Point_Soil_Data.pdf|MED-SIS Manual - Point Soil Data Descriptors"
   "manuals/MED-SIS-Manual-Soil_Indicators.pdf|MED-SIS Manual - Health Soil Indicator Descriptors"
@@ -48,7 +48,7 @@ for entry in "${DOCUMENTS[@]}"; do
       --file "$path" \
       --title "$title" \
       --owner "admin" \
-      --group "registered_user" \
+      --group "registered-members" \
       --skip-existing; then
     echo "FAILED: $title" >&2
     failures=$((failures + 1))

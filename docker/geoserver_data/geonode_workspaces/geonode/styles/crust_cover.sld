@@ -3,7 +3,7 @@
   <NamedLayer>
     <Name>crust_cover</Name>
     <UserStyle>
-      <Title>Surface crust cover (%)</Title>
+      <Title>Surface crust cover - SCC (%)</Title>
       <FeatureTypeStyle>
 	      <Rule>
           <Name>Potentially more sensitive to wind erosion</Name>

@@ -50,12 +50,7 @@ class Command(BaseCommand):
             document = existing[0]
             self.stdout.write(f'EXISTING pk={document.pk} uuid={document.uuid} title={document.title}')
         else:
-            # Use an existing Document instance to resolve the installed GeoNode manager.
-            # The registry may also support get_for_model; get_for_instance was tested.
-            reference = Document.objects.first()
-            if reference is None:
-                raise CommandError('No existing Document to resolve manager; initialize via an existing resource or adapt registry lookup')
-            manager = resource_manager_registry.get_for_instance(reference)
+            manager = resource_manager_registry.get_for_model(Document)
             document = manager.create(
                 str(uuid.uuid4()),
                 file=str(path),

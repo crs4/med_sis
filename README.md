@@ -70,7 +70,7 @@ It is a NextJS application that use the PrimeReact REACT Diamond template
 cp .env.sample .env
 ```
 
-### 2. edit the environment variables in the new .env file (see the comments in the file)
+### 2. edit the environment variables in the new .env file (see the comments in the file) using vi or other text editor
 
 ```bash
 vi .env
@@ -88,7 +88,8 @@ docker compose build
 docker compose up -d 
 ```
 
-### 4. inside the running django container run configure med-sis data  and manuals script   
+### 4. inside the running django container run configure med-sis data and manuals script
+### ( it can take several minutes)    
 
 ```bash
 docker compose exec -it django bash configure/init_med_sis.sh 
@@ -105,4 +106,3 @@ License v3.0 (GPL-3.0)** — see [`LICENSE`](./LICENSE) for the full text.
 
 ## Contact
 For any question regarding the MED-SIS contact the developers at **demontis@crs4.it**.
-

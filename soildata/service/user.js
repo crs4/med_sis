@@ -18,7 +18,6 @@ export const UserService = {
         else 
             return null
     }
-
 }
 
 export default UserService

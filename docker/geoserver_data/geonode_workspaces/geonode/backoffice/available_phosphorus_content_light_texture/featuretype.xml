@@ -1,32 +1,35 @@
 <featureType>
-  <id>FeatureTypeInfoImpl--bb68920:19f114781fa:-7ff4</id>
-  <name>available_phosphorus_content</name>
-  <nativeName>available_phosphorus_content</nativeName>
+  <id>FeatureTypeInfoImpl-2213f384:1a228d27f64:-7ffe</id>
+  <name>available_phosphorus_content_light_texture</name>
+  <nativeName>available_phosphorus_content_light_texture</nativeName>
   <namespace>
     <id>NamespaceInfoImpl-78ff667e:12476299803:-7ffe</id>
   </namespace>
-  <title>available_phosphorus_content</title>
+  <title>available_phosphorus_content_light_texture</title>
   <abstract>No abstract provided</abstract>
   <keywords>
-    <string>available_phosphorus_content</string>
+    <string>available_phosphorus_content_light_texture</string>
     <string>features</string>
   </keywords>
   <srs>EPSG:4326</srs>
   <nativeBoundingBox>
     <minx>-10.0</minx>
-    <maxx>60.0</maxx>
+    <maxx>50.0</maxx>
     <miny>10.0</miny>
-    <maxy>60.0</maxy>
+    <maxy>50.0</maxy>
   </nativeBoundingBox>
   <latLonBoundingBox>
     <minx>-10.0</minx>
-    <maxx>60.0</maxx>
+    <maxx>50.0</maxx>
     <miny>10.0</miny>
-    <maxy>60.0</maxy>
+    <maxy>50.0</maxy>
   </latLonBoundingBox>
   <projectionPolicy>FORCE_DECLARED</projectionPolicy>
   <enabled>true</enabled>
   <advertised>true</advertised>
+  <metadata>
+    <entry key="cachingEnabled">false</entry>
+  </metadata>
   <store class="dataStore">
     <id>DataStoreInfoImpl--21da8cf8:19fed74b522:-8000</id>
   </store>

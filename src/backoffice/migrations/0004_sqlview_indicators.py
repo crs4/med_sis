@@ -641,7 +641,7 @@ SELECT id, point_id, point_type, date, NULL AS upper, NULL AS lower, survey_m_id
 FROM temp_table;
 ALTER VIEW IF EXISTS perennial_vegetation_cover OWNER TO backoffice;
 
---45) pH-H2O bacterial diversity (unitless)
+--45) pH-H2O bacterial activity (unitless)
 CREATE OR REPLACE VIEW ph_h2o_bacterial_diversity AS
   SELECT a.id, a.point_id, a.point_type, a.date, a.upper, a.lower, a.survey_m_id, a.horizon, a.project, NULL as method,
     a.ph_h2o as value, 

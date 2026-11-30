@@ -1,0 +1,17 @@
+<layer>
+  <name>available_phosphorus_content_medium_texture</name>
+  <id>LayerInfoImpl-2213f384:1a228d27f64:-7ffb</id>
+  <type>VECTOR</type>
+  <defaultStyle>
+    <id>StyleInfoImpl-2213f384:1a228d27f64:-7ff6</id>
+  </defaultStyle>
+  <resource class="featureType">
+    <id>FeatureTypeInfoImpl-2213f384:1a228d27f64:-7ffc</id>
+  </resource>
+  <attribution>
+    <logoWidth>0</logoWidth>
+    <logoHeight>0</logoHeight>
+  </attribution>
+  <dateCreated>2026-11-29 19:41:49.366 UTC</dateCreated>
+  <dateModified>2026-11-29 19:55:18.177 UTC</dateModified>
+</layer>

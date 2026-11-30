@@ -12,39 +12,37 @@ DATASET_OWNER="admin"
 MANAGERS_GROUP="data-managers"
 SKIP_REGISTERED=1
 STOP_ON_ERROR=0
-available_phosphorus_content_fine_texture
-available_phosphorus_content_medium_texture
-available_phosphorus_content_light_texture
+
+
 LAYERS=(
-  gravel carbonate_content nh4 active_carbonate antimony mercury cryptogram_cover
-  c_n_ratio electric_conductivity organic_matter manganese chromium crust_cover
-  exchangeable_magnesium cation_exchange_capacity cec_clay_ratio cobalt
-  exchangeable_calcium exchangeable_potassium lead oxygen_availability_for_roots
-  cadmium copper_relative_content gypsum litter_layer_cover no3
-  lead_relative_content exchangeable_sodium hydraulic_conductivity_at_saturation
-  n_total nichel organic_carbon ph_h2o_microbial_diversity soc_clay_ratio
-  total_iron vanadium ph_h2o_organic_decomposition ph_h2o_metal_toxicity
-  ph_h2o_microbial_carbon ph_h2o_plant_growth soil_erodibility_by_wind
-  sodium_exchangeable_percentage_sodicity sodium_adsorption_ratio_toxicity
-  ph_h2o_bacterial_diversity ph_h2o_fungal wilting_point
-  water_infiltration_potential sodium_exchangeable_percentage_waterlogging
-  soc_stock soil_erodibility_by_water slake_test zinc
-  sodium_adsorption_ratio_sodicity sodicity_salinity_ratio surface_compaction_risk
+  active_carbonate antimony arsenic base_saturation_exchangeable_acidity
+  base_saturation_soil_structure bulk_density c_n_ratio cadmium carbonate_content
+  cation_exchange_capacity cec_clay_ratio chromium cobalt copper copper_relative_content
+  crust_cover cryptogram_cover effective_cation_exchange_capacity electric_conductivity
+  exchangeable_calcium exchangeable_magnesium exchangeable_potassium 
+  exchangeable_potassium_potential_impact exchangeable_sodium field_capacity 
+  gravel gypsum hydraulic_conductivity_at_saturation lead lead_relative_content
+  litter_layer_cover manganese mercury n_total nh4 nichel no3 organic_carbon
+  organic_matter oxygen_availability_for_roots p_p_threshold packing_density 
+  perennial_vegetation_cover ph_h2o_bacterial_diversity ph_h2o_fungal 
+  ph_h2o_metal_toxicity ph_h2o_microbial_carbon ph_h2o_microbial_diversity
+  ph_h2o_organic_decomposition ph_h2o_phosphorus ph_h2o_plant_growth 
+  ph_h2o_soil_salinity ph_h2o_som_for_grassland plant_available_water_capacity
+  relative_field_capacity slake_test soc_stock sodicity_salinity_ratio
+  sodium_adsorption_ratio_sodicity sodium_adsorption_ratio_toxicity
+  sodium_exchangeable_percentage_sodicity sodium_exchangeable_percentage_waterlogging
+  soil_erodibility_by_water soil_erodibility_by_wind surface_compaction_risk
+  total_iron vanadium wilting_point zinc zinc_relative_content texture
+  water_infiltration_potential soc_clay_ratio available_phosphorus_content_fine_texture
+  available_phosphorus_content_medium_texture available_phosphorus_content_light_texture
   point_general_geo surface_unevenness_geo surface_geo layer_gypsum_geo
   layer_secondary_silica_geo layer_roots_geo layer_degree_decomposition_geo
-  layer_structure_geo copper arsenic field_capacity
-  base_saturation_soil_structure bulk_density base_saturation_exchangeable_acidity
-  exchangeable_potassium_potential_impact packing_density layer_animal_activity_geo
-  layer_carbonates_geo point_layer_geo effective_cation_exchange_capacity
+  layer_structure_geo layer_animal_activity_geo layer_carbonates_geo point_layer_geo
   hydro_ptf_input_data_geo layer_lithogenic_variegates_geo layer_artefacts_geo
-  layer_human_alterations_geo layer_organic_carbon_geo layer_remants_geo
-  layer_matrix_colours_geo layer_nonmatrix_pore_geo available_phosphorus_content
-  land_use_geo ph_h2o_soil_salinity perennial_vegetation_cover
-  ph_h2o_phosphorus layer_cracks_geo rupture climate_weather_geo texture
-  layer_redoximorphic_geo relative_field_capacity p_p_threshold
-  ph_h2o_som_for_grassland zinc_relative_content plant_available_water_capacity
-  layer_coarse_fragments_geo layer_coatings_bridges_geo
-  labdata_geo layer_consistence_geo layer_permafrost_geo landform_topography_geo
+  layer_human_alterations_geo layer_organic_carbon_geo layer_remants_geo layer_matrix_colours_geo layer_nonmatrix_pore_geo 
+  land_use_geo layer_cracks_geo climate_weather_geo layer_redoximorphic_geo 
+  layer_coarse_fragments_geo layer_coatings_bridges_geo labdata_geo 
+  layer_consistence_geo layer_permafrost_geo landform_topography_geo
 )
 
 if [[ -z "$GEOSERVER_WORKSPACE" ]]; then
@@ -167,6 +165,7 @@ for name in names:
             raise RuntimeError('data-managers permissions not confirmed')
         success += 1
         print(f'OK permissions: {qualified_name} (PK {dataset.pk})')
+
     except Exception as exc:
         errors.append(qualified_name)
         print(f'ERROR permissions: {qualified_name}: {exc}')
