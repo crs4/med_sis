@@ -6,7 +6,7 @@
       <Title>Effective cation Exchange capacity (ECEC) </Title>
       <FeatureTypeStyle>
         <Rule>
-          <Name>Moderate chemical fertility<Name>
+          <Name>Moderate chemical fertility</Name>
           <Filter xmlns="http://www.opengis.net/ogc">
 	   		    <And>
               <PropertyIsGreaterThanOrEqualTo>

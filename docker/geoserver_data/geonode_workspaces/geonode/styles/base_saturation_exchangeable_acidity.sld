@@ -41,7 +41,7 @@
           <Name>Crops potentially not affected by exchangeable acidity (for cropland only)</Name>
           <Filter xmlns="http://www.opengis.net/ogc">
             <And>
-	            <PropertyIsGreaterThen>
+	            <PropertyIsGreaterThan>
                 <PropertyName>value</PropertyName>
                 <Literal>60</Literal>
               </PropertyIsGreaterThan>

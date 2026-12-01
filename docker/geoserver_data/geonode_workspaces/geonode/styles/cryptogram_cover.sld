@@ -104,15 +104,16 @@
         <Rule>
           <Name>Extensive contribution of cryptogams to soil surface erosion protection</Name>
           <Filter xmlns="http://www.opengis.net/ogc">
-            <PropertyIsGreaterThanOrEqualTo>
-              <PropertyName>value</PropertyName>
-              <Literal>50</Literal>
-            </PropertyIsGreaterThanOrEqualTo>
-            </Filter>
-            <PropertyIsLessThanOrEqualTo>
-              <PropertyName>value</PropertyName>
-              <Literal>100</Literal>
-            </PropertyIsLessThanOrEqualTo>
+            <And>
+              <PropertyIsGreaterThanOrEqualTo>
+              	<PropertyName>value</PropertyName>
+              	<Literal>50</Literal>
+            	</PropertyIsGreaterThanOrEqualTo>
+            	<PropertyIsLessThanOrEqualTo>
+              		<PropertyName>value</PropertyName>
+              		<Literal>100</Literal>
+            	</PropertyIsLessThanOrEqualTo>
+            </And> 
           </Filter>
           <PointSymbolizer>
             <Graphic>

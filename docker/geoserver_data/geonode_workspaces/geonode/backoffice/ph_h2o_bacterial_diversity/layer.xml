@@ -1,0 +1,16 @@
+<layer>
+  <name>ph_h2o_bacterial_diversity</name>
+  <id>LayerInfoImpl--151ee83d:1a22ec50b72:-7ffd</id>
+  <type>VECTOR</type>
+  <defaultStyle>
+    <id>StyleInfoImpl-49cd48e1:19d850dfa6e:-7fcd</id>
+  </defaultStyle>
+  <resource class="featureType">
+    <id>FeatureTypeInfoImpl--151ee83d:1a22ec50b72:-7ffe</id>
+  </resource>
+  <attribution>
+    <logoWidth>0</logoWidth>
+    <logoHeight>0</logoHeight>
+  </attribution>
+  <dateCreated>2026-11-30 23:23:27.807 UTC</dateCreated>
+</layer>
