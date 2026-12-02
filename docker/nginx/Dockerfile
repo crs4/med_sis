@@ -1,7 +1,6 @@
 ARG BASE_IMAGE_VERSION
-#FROM geonode/nginx:1.31.2-latest
-#### nginx vulnerability -> needed version 1.31.3 not present in geonode
-FROM nginx:${BASE_IMAGE_VERSION}
+FROM geonode/nginx:${BASE_IMAGE_VERSION}
+
 
 RUN apk update && apk add --no-cache procps inotify-tools openssl
 

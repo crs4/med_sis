@@ -40,6 +40,10 @@ def main():
                     dataset.refresh_from_db()
                     if any(getattr(dataset, f) != v for f, v in changes.items()):
                         raise RuntimeError('Metadata verification failed')
+                with transaction.atomic(using=source._state.db):
+                    setattr(source, 'geonode_id', dataset.id)
+                    setattr(source, 'status', 'PUBLISHED')
+                    source.save() 
             counts['changed'] += 1
             print(f'{"WOULD UPDATE" if dry_run else "UPDATED"}: {dataset.typename} [{", ".join(changes)}]')
         except (BaseDataset.DoesNotExist, TopicCategory.DoesNotExist) as exc:
