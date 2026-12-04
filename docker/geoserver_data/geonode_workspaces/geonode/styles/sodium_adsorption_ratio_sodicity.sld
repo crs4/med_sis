@@ -6,7 +6,7 @@
       <Title>Sodium Adsorption Ratio (SAR) sodicity </Title>
       <FeatureTypeStyle>
         <Rule>
-          <Name>Non sodium impacted soil</Name>
+          <Name>Non sodium impacted soil layer</Name>
           <Filter xmlns="http://www.opengis.net/ogc">
             <And>
               <PropertyIsGreaterThanOrEqualTo>

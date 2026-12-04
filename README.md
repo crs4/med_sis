@@ -81,21 +81,26 @@ vi .env
 ```bash
 docker compose build 
 ```
+To manage errors, checks the .env file and see the logs 
+```bash
+docker compose logs [service_name]
+```
+the names of services are declared in the docker-compose.yml file
 
-### 3. inside the root directory run the docker compose application
+### 4. inside the root directory run the docker compose application
 
 ```bash
 docker compose up -d 
 ```
 
-### 4. inside the running django container run configure med-sis data and manuals script
+### 5. inside the running django container run configure med-sis data and manuals script
 ### ( it can take several minutes)    
 
 ```bash
 docker compose exec -it django bash configure/init_med_sis.sh 
 ```
 
-### 5. Access the site 
+### 6. Access the site 
 
 
 

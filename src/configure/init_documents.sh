@@ -10,14 +10,14 @@ DOCUMENT_GROUP="${DOCUMENT_GROUP:-registered-members}"
 
 # Format: "path|title". Replace with your eight real files/titles.
 DOCUMENTS=(
-  "manuals/MED-SIS-Manual-Generic_User.pdf|MED-SIS Manual for Generic User"
-  "manuals/MED-SIS-Manual-Administrators.pdf|MED-SIS Manual for Administrators"
-  "manuals/MED-SIS-Manual-Data_Managers.pdf|MED-SIS Manual for Data Managers"
-  "manuals/MED-SIS-Manual-ISO_28258.pdf|MED-SIS Manual Interoperability and ISO 28258"
+  "manuals/MED-SIS-Manual-Generic_User_2.0.pdf|MED-SIS Manual for Generic User"
+  "manuals/MED-SIS-Manual-Administrators_2.0.pdf|MED-SIS Manual for Administrators"
+  "manuals/MED-SIS-Manual-Data_Managers_2.0.pdf|MED-SIS Manual for Data Managers"
+  "manuals/MED-SIS-Manual-ISO_28258_2.0.pdf|MED-SIS Manual Interoperability and ISO 28258"
   "manuals/MED-SIS-Manual-Point_Soil_Data_Template_Guidelines.pdf|MED-SIS Point Soil Data XLSx Template Guidelines"
-  "manuals/MED-SIS-Manual-Point_Soil_Data.pdf|MED-SIS Manual - Point Soil Data Descriptors"
-  "manuals/MED-SIS-Manual-Soil_Indicators.pdf|MED-SIS Manual - Health Soil Indicator Descriptors"
-  "manuals/MED-SIS-Manual-Taxonomies.pdf|MED-SIS Manual - Taxonomies"
+  "manuals/MED-SIS-Manual-Point_Soil_Data_2.0.pdf|MED-SIS Manual - Point Soil Data Descriptors"
+  "manuals/MED-SIS-Manual-Soil_Indicators_2.0.pdf|MED-SIS Manual - Health Soil Indicator Descriptors"
+  "manuals/MED-SIS-Manual-Taxonomies_2.0.pdf|MED-SIS Manual - Taxonomies"
 )
 
 if [[ ! -f "$MANAGE_PY" ]]; then

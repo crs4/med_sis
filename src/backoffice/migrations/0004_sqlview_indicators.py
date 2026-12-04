@@ -206,7 +206,7 @@ WHERE c.clim_koppen_id IN ('CLIMATE_KOPPEN:BSH', 'CLIMATE_KOPPEN:BSC', 'CLIMATE_
 ALTER VIEW IF EXISTS crust_cover OWNER TO backoffice; 
 
 --18) Cryptogram Cover (percentage)
-CREATE OR REPLACE VIEW cryptogram_cover AS
+CREATE OR REPLACE VIEW cryptogam_cover AS
   SELECT a.id, a.id AS point_id, a.type_id as point_type, a.date, NULL as upper, NULL as lower, a.survey_m_id, NULL as horizon, a.project, NULL as method,
   CASE
     WHEN 
@@ -230,7 +230,7 @@ CREATE OR REPLACE VIEW cryptogram_cover AS
   'percentage' AS unit,
   ST_SetSRID( ST_MakePoint( a.lon_wgs84, a.lat_wgs84 ), 4326 ) AS geom
 FROM public.point_general a JOIN public.land_use b ON a.id = b.id; 
-ALTER VIEW IF EXISTS cryptogram_cover OWNER TO backoffice;
+ALTER VIEW IF EXISTS cryptogam_cover OWNER TO backoffice;
 
 --19) Effective Cation Exchange Capacity (percentage)
 CREATE OR REPLACE VIEW effective_cation_exchange_capacity AS
@@ -1204,7 +1204,7 @@ DROP VIEW IF EXISTS cobalt CASCADE;
 DROP VIEW IF EXISTS copper CASCADE;
 DROP VIEW IF EXISTS copper_relative_content CASCADE;
 DROP VIEW IF EXISTS crust_cover CASCADE;
-DROP VIEW IF EXISTS cryptogram_cover CASCADE;
+DROP VIEW IF EXISTS cryptogam_cover CASCADE;
 DROP VIEW IF EXISTS c_n_ratio CASCADE;
 DROP VIEW IF EXISTS effective_cation_exchange_capacity CASCADE;
 DROP VIEW IF EXISTS electric_conductivity CASCADE;
