@@ -205,7 +205,7 @@ CREATE OR REPLACE VIEW crust_cover AS
 WHERE c.clim_koppen_id IN ('CLIMATE_KOPPEN:BSH', 'CLIMATE_KOPPEN:BSC', 'CLIMATE_KOPPEN:BWH', 'CLIMATE_KOPPEN:BWC') AND b.crust_area IS NOT NULL;
 ALTER VIEW IF EXISTS crust_cover OWNER TO backoffice; 
 
---18) Cryptogram Cover (percentage)
+--18) Cryptogam Cover (percentage)
 CREATE OR REPLACE VIEW cryptogam_cover AS
   SELECT a.id, a.id AS point_id, a.type_id as point_type, a.date, NULL as upper, NULL as lower, a.survey_m_id, NULL as horizon, a.project, NULL as method,
   CASE

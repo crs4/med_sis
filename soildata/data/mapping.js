@@ -556,7 +556,7 @@ const Mapping =  {
         "20" : {  "m": "LabData", "ep": "lab-data", "f": "bulk_dens", "t": null, "n":"Bulk density (g/cm3)", "lf":  null, "lv": null, "check": "numeric"},
         "21" : {  "m": "LabData", "ep": "lab-data", "f": "met_bulk_dens", "t":"BULK_DENSITY_METHODS", "n":"Method used for Bulk Density", "lf":  null, "lv": null, "check": "taxonomy"},
         "22" : {  "m": "LabData", "ep": "lab-data", "f": "slake_test", "t": null, "n":"Slake test", "lf":  null, "lv": null, "check": "numeric"},
-        "23" : {  "m": "LabData", "ep": "lab-data", "f": "met_slake_test", "t": null, "n":"Method used for Slake test", "lf":  null, "lv": null, "check": "taxonomy"},
+        "23" : {  "m": "LabData", "ep": "lab-data", "f": "met_slake_test", "t": null, "n":"Method used for Slake test", "lf":  null, "lv": null, "check": "text"},
         "24" : {  "m": "LabData", "ep": "lab-data", "f": "el_cond", "t": null, "n":"Electrical conductivity (dS/m)", "lf":  null, "lv": null, "check": "numeric"},
         "25" : {  "m": "LabData", "ep": "lab-data", "f": "met_el_cond", "t": "EL_CONDUCTIVITY_PH_METHODS", "n":"Laboratory method used to evaluate Electrical conductivity", "lf":  null, "lv": null, "check": "taxonomy"},
         "26" : {  "m": "LabData", "ep": "lab-data", "f": "hy_cond", "t": null, "n":"Hydraulic conductivity at saturation (mm/h)", "lf":  null, "lv": null, "check": "numeric"},

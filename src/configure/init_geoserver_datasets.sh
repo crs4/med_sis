@@ -18,7 +18,7 @@ LAYERS=(
   active_carbonate antimony arsenic base_saturation_exchangeable_acidity
   base_saturation_soil_structure bulk_density c_n_ratio cadmium carbonate_content
   cation_exchange_capacity cec_clay_ratio chromium cobalt copper copper_relative_content
-  crust_cover cryptogram_cover effective_cation_exchange_capacity electric_conductivity
+  crust_cover cryptogam_cover effective_cation_exchange_capacity electric_conductivity
   exchangeable_calcium exchangeable_magnesium exchangeable_potassium 
   exchangeable_potassium_potential_impact exchangeable_sodium field_capacity 
   gravel gypsum hydraulic_conductivity_at_saturation lead lead_relative_content

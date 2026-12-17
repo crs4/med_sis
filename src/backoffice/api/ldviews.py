@@ -37,7 +37,7 @@ class LDTaxonomyValueView(View):
                 }
             ),
             '@id': (
-                f'medsis:ldtaxonomy-value/'
+                f'medsis:iso-taxonomy-value/'
                 f'{quote(taxonomy_id, safe="")}/'
                 f'{quote(value, safe="")}/'
             ),
@@ -109,7 +109,7 @@ def _lab_feature_of_interest(lab):
 
     if horizon is not None:
         horizon_id = quote(str(horizon.pk), safe='@')
-        return f'medsis:ldhorizon/{horizon_id}/'
+        return f'medsis:iso-horizon/{horizon_id}/'
 
     if (
         lab.horizon is None
@@ -117,13 +117,13 @@ def _lab_feature_of_interest(lab):
         and lab.lower is not None
     ):
         lab_id = quote(str(lab.pk), safe='@')
-        return f'medsis:ldlayer/{lab_id}/'
+        return f'medsis:iso-layer/{lab_id}/'
 
     raise Http404(
         'No horizon or layer associated with laboratory data'
     )
 class LandUseObservationView(View):
-    """GET /api/backoffice/ldobservation/<profile_id>/land-use/"""
+    """GET /api/backoffice/iso-observation/<profile_id>/land-use/"""
 
     http_method_names = ['get', 'head', 'options']
 
@@ -175,8 +175,8 @@ class LandUseObservationView(View):
 
         base_url = base_url.rstrip('/') + '/'
 
-        observation_uri = f'medsis:ldobservation/{point.pk}/land-use/'
-        plot_uri = f'medsis:ldplot/{_plot_identifier(point)}/'
+        observation_uri = f'medsis:iso-land-use-observation/{point.pk}/land-use/'
+        plot_uri = f'medsis:iso-plot/{_plot_identifier(point)}/'
         
         document = {
             '@context': {
@@ -269,11 +269,11 @@ class LDPlotView(View):
 
         base_url = base_url.rstrip('/') + '/'
 
-        plot_uri = f'medsis:ldplot/{plot_id}/'
-        geometry_uri = f'medsis:ldplot/{plot_id}/geometry'
+        plot_uri = f'medsis:iso-plot/{plot_id}/'
+        geometry_uri = f'medsis:iso-plot/{plot_id}/geometry'
 
         profile_uris = [
-            f'medsis:ldprofile/{quote(point.pk, safe="")}/'
+            f'medsis:iso-profile/{quote(point.pk, safe="")}/'
             for point in matching_points
         ]
         
@@ -382,12 +382,12 @@ class LDPlotListView(View):
 
         for plot_id in page.object_list:
             profile_uris = [
-                f'medsis:ldprofile/{quote(str(point_id), safe="")}/'
+                f'medsis:iso-profile/{quote(str(point_id), safe="")}/'
                 for point_id in plots[plot_id]
             ]
 
             members.append({
-                '@id': f'medsis:ldplot/{plot_id}/',
+                '@id': f'medsis:iso-plot/{plot_id}/',
                 '@type': 'glosis-sp:GL_Plot',
                 'rdfs:label': plot_id,
                 'profile': profile_uris,
@@ -395,7 +395,7 @@ class LDPlotListView(View):
 
         def page_uri(number):
             return (
-                f'medsis:ldplots/'
+                f'medsis:iso-plots/'
                 f'?page={number}&page_size={page_size}'
             )
 
@@ -433,7 +433,7 @@ class LDPlotListView(View):
                     '@type': '@id',
                 },
             },
-            '@id': 'medsis:ldplots/',
+            '@id': 'medsis:iso-plots/',
             '@type': 'hydra:Collection',
             'hydra:totalItems': paginator.count,
             'hydra:member': members,
@@ -448,7 +448,6 @@ class LDPlotListView(View):
             ),
             content_type='application/ld+json; charset=utf-8',
         )
-
 class LDProfileView(View):
     """Return a GloSIS GL_Profile as JSON-LD."""
 
@@ -484,10 +483,10 @@ class LDProfileView(View):
                     '@type': '@id',
                 },
             },
-            '@id': f'medsis:ldprofile/{point.pk}/',
+            '@id': f'medsis:iso-profile/{point.pk}/',
             '@type': 'glosis-pr:GL_Profile',
             'plot': (
-                f'medsis:ldplot/{_plot_identifier(point)}/'
+                f'medsis:iso-plot/{_plot_identifier(point)}/'
             ),
         }
 
@@ -499,7 +498,6 @@ class LDProfileView(View):
             ),
             content_type='application/ld+json; charset=utf-8',
         )
-
 class LDProfileListView(View):
     """Return a paginated JSON-LD collection of GloSIS Profiles."""
 
@@ -552,7 +550,7 @@ class LDProfileListView(View):
 
         for layer in layers:
             layers_by_profile[layer.point_id].append(
-                f'medsis:ldlayer/{quote(str(layer.pk), safe="@")}/'
+                f'medsis:iso-layer/{quote(str(layer.pk), safe="@")}/'
             )
 
         horizons_by_profile = {
@@ -572,7 +570,7 @@ class LDProfileListView(View):
 
         for horizon in horizons:
             horizons_by_profile[horizon.point_id].append(
-                f'medsis:ldhorizon/{quote(str(horizon.pk), safe="@")}/'
+                f'medsis:iso-horizon/{quote(str(horizon.pk), safe="@")}/'
             )
 
         members = []
@@ -582,12 +580,12 @@ class LDProfileListView(View):
 
             member = {
                 '@id': (
-                    f'medsis:ldprofile/'
+                    f'medsis:iso-profile/'
                     f'{quote(str(point.pk), safe="")}/'
                 ),
                 '@type': 'glosis-pr:GL_Profile',
                 'rdfs:label': str(point.pk),
-                'plot': f'medsis:ldplot/{plot_id}/',
+                'plot': f'medsis:iso-plot/{plot_id}/',
             }
 
             profile_layers = layers_by_profile[point.pk]
@@ -604,7 +602,7 @@ class LDProfileListView(View):
 
         def page_uri(number):
             return (
-                f'medsis:ldprofiles/'
+                f'medsis:iso-profiles/'
                 f'?page={number}&page_size={page_size}'
             )
 
@@ -652,7 +650,7 @@ class LDProfileListView(View):
                     '@type': '@id',
                 },
             },
-            '@id': 'medsis:ldprofiles/',
+            '@id': 'medsis:iso-profiles/',
             '@type': 'hydra:Collection',
             'hydra:totalItems': paginator.count,
             'hydra:member': members,
@@ -717,10 +715,10 @@ class LDHorizonView(View):
                     '@type': '@id',
                 },
             },
-            '@id': f'medsis:ldhorizon/{quote(horizon.pk, safe="@")}/',
+            '@id': f'medsis:iso-horizon/{quote(horizon.pk, safe="@")}/',
             '@type': 'glosis-lh:GL_Horizon',
             'elementOfProfile': (
-                f'medsis:ldprofile/{quote(horizon.point_id, safe="@")}/'
+                f'medsis:iso-profile/{quote(horizon.point_id, safe="@")}/'
             ),
         }
 
@@ -794,12 +792,12 @@ class LDHorizonListView(View):
 
         for horizon in page.object_list:
             horizon_uri = (
-                f'medsis:ldhorizon/'
+                f'medsis:iso-horizon/'
                 f'{quote(str(horizon.pk), safe="@")}/'
             )
 
             profile_uri = (
-                f'medsis:ldprofile/'
+                f'medsis:iso-profile/'
                 f'{quote(str(horizon.point_id), safe="@")}/'
             )
 
@@ -824,7 +822,7 @@ class LDHorizonListView(View):
 
         def page_uri(number):
             return (
-                f'medsis:ldhorizons/'
+                f'medsis:iso-horizons/'
                 f'?page={number}&page_size={page_size}'
             )
 
@@ -865,7 +863,7 @@ class LDHorizonListView(View):
                     '@type': '@id',
                 },
             },
-            '@id': 'medsis:ldhorizons/',
+            '@id': 'medsis:iso-horizons/',
             '@type': 'hydra:Collection',
             'hydra:totalItems': paginator.count,
             'hydra:member': members,
@@ -915,10 +913,10 @@ class LDLayerView(View):
                     '@type': '@id',
                 },
             },
-            '@id': f'medsis:ldlayer/{quote(layer.pk, safe="@")}/',
+            '@id': f'medsis:iso-layer/{quote(layer.pk, safe="@")}/',
             '@type': 'glosis-lh:GL_Layer',
             'elementOfProfile': (
-                f'medsis:ldprofile/{quote(layer.point_id, safe="@")}/'
+                f'medsis:iso-profile/{quote(layer.point_id, safe="@")}/'
             ),
             'iso28258:ProfileElement.upperDepth': (
                 _depth_quantity(layer.upper)
@@ -936,7 +934,6 @@ class LDLayerView(View):
             ),
             content_type='application/ld+json; charset=utf-8',
         )
-
 class LDLayerListView(View):
     """Return a paginated JSON-LD collection of GloSIS Layers."""
 
@@ -977,12 +974,12 @@ class LDLayerListView(View):
         for layer in page.object_list:
             member = {
                 '@id': (
-                    f'medsis:ldlayer/'
+                    f'medsis:iso-layer/'
                     f'{quote(str(layer.pk), safe="@")}/'
                 ),
                 '@type': 'glosis-lh:GL_Layer',
                 'elementOfProfile': (
-                    f'medsis:ldprofile/'
+                    f'medsis:iso-profile/'
                     f'{quote(str(layer.point_id), safe="@")}/'
                 ),
             }
@@ -991,7 +988,7 @@ class LDLayerListView(View):
 
         def page_uri(number):
             return (
-                f'medsis:ldlayers/'
+                f'medsis:iso-layers/'
                 f'?page={number}&page_size={page_size}'
             )
 
@@ -1030,7 +1027,7 @@ class LDLayerListView(View):
                     '@type': '@id',
                 },
             },
-            '@id': 'medsis:ldlayers/',
+            '@id': 'medsis:iso-layers/',
             '@type': 'hydra:Collection',
             'hydra:totalItems': paginator.count,
             'hydra:member': members,
@@ -1045,7 +1042,6 @@ class LDLayerListView(View):
             ),
             content_type='application/ld+json; charset=utf-8',
         )
-
 class LDLabObservationView(View):
     """JSON-LD observations for MED-SIS laboratory data."""
 
@@ -1183,7 +1179,7 @@ class LDLabObservationView(View):
                 }
             ),
             '@id': (
-                f'medsis:ldobservation/{lab_id}/{parameter}/'
+                f'medsis:iso-lab-observation/{lab_id}/{parameter}/'
             ),
             '@type': observation_types,
             'sosa:hasFeatureOfInterest': {
@@ -1256,7 +1252,7 @@ class LDLabObservationView(View):
                     'xsd': 'http://www.w3.org/2001/XMLSchema#',
                 }
             ),
-            '@id': f'medsis:ldobservation/{lab_id}/{definition.code}/',
+            '@id': f'medsis:iso-lab-observation/{lab_id}/{definition.code}/',
             '@type': [
                 'sosa:Observation',
                 definition.observation_class,
@@ -1273,7 +1269,7 @@ class LDLabObservationView(View):
             },
             'sosa:hasResult': {
                 '@id': (
-                    'medsis:ldtaxonomy-value/'
+                    'medsis:iso-taxonomy-value/'
                     f'{definition.result_taxonomy_id}/'
                     f'{quote(texture.value, safe="")}/'
                 ),
@@ -1359,12 +1355,12 @@ class LDHorizonObservationView(View):
                 }
             ),
             '@id': (
-                f'medsis:ldhorizonobservation/'
+                f'medsis:iso-horizon-observation/'
                 f'{horizon_id_encoded}/{definition.code}/'
             ),
             '@type': observation_types,
             'sosa:hasFeatureOfInterest': {
-                '@id': f'medsis:ldhorizon/{horizon_id_encoded}/',
+                '@id': f'medsis:iso-horizon/{horizon_id_encoded}/',
             },
             'sosa:observedProperty': {
                 '@id': definition.observed_property,
@@ -1383,7 +1379,6 @@ class LDHorizonObservationView(View):
             ),
             content_type='application/ld+json; charset=utf-8',
         )
-
 class LDObservationListView(View):
     """Paginated Hydra collection of MED-SIS observations."""
 
@@ -1443,7 +1438,7 @@ class LDObservationListView(View):
         for profile_id in landuse_points.iterator():
             profile_id_encoded = quote(str(profile_id), safe='@')
             observations.add(
-                f'medsis:ldobservation/'
+                f'medsis:iso-land-use-observation/'
                 f'{profile_id_encoded}/land-use/'
             )
 
@@ -1543,7 +1538,7 @@ class LDObservationListView(View):
                         continue
 
                 observations.add(
-                    f'medsis:ldobservation/'
+                    f'medsis:iso-lab-observation/'
                     f'{lab_id}/{parameter}/'
                 )
 
@@ -1555,7 +1550,7 @@ class LDObservationListView(View):
                 and texture.role == TaxonomyValue.ValueRole.CONCEPT
             ):
                 observations.add(
-                    f'medsis:ldobservation/{lab_id}/texture/'
+                    f'medsis:iso-lab-observation/{lab_id}/texture/'
                 )
 
         # --------------------------------------------------
@@ -1613,7 +1608,7 @@ class LDObservationListView(View):
                     continue
 
                 observations.add(
-                    f'medsis:ldhorizonobservation/'
+                    f'medsis:iso-horizon-observation/'
                     f'{horizon_id}/{definition.code}/'
                 )
         # --------------------------------------------------
@@ -1632,7 +1627,7 @@ class LDObservationListView(View):
 
         def page_uri(number):
             return (
-                f'medsis:ldobservations/'
+                f'medsis:iso-observations/'
                 f'?page={number}&page_size={page_size}'
             )
 
@@ -1664,7 +1659,7 @@ class LDObservationListView(View):
                     'xsd': 'http://www.w3.org/2001/XMLSchema#',
                 }
             ),
-            '@id': 'medsis:ldobservations/',
+            '@id': 'medsis:iso-observations/',
             '@type': 'hydra:Collection',
             'hydra:totalItems': paginator.count,
             'hydra:member': [
@@ -1681,8 +1676,7 @@ class LDObservationListView(View):
                 indent=2,
             ),
             content_type='application/ld+json; charset=utf-8',
-        )
-        
+        )     
 class LDPropertyView(View):
     """Return a MED-SIS observed property as JSON-LD."""
 

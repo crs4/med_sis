@@ -1,39 +1,35 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from .views import *
-from . import ldviews
+from .ldviews import *
 from rest_framework.routers import DefaultRouter, APIRootView
 from rest_framework.response import Response
 from rest_framework.reverse import reverse
 
 
 class BackofficeAPIRootView(APIRootView):
-
+    
     def get(self, request, *args, **kwargs):
         response = super().get(request, *args, **kwargs)
-
         data = dict(response.data)
 
-        data['ldobservation'] = reverse(
-            'ld-land-use-observation',
-            kwargs={'profile_id': 'LOC724',},
-            request=request,
-        )
+        data['iso-plots'] = reverse('iso-plot-list', request=request)
+        data['iso-profiles'] = reverse('iso-profile-list', request=request)
+        data['iso-horizons'] = reverse('iso-horizon-list', request=request)
+        data['iso-layers'] = reverse('iso-layer-list', request=request)
+        data['iso-observations'] = reverse('iso-observation-list', request=request)
 
-        data['ldplot'] = reverse(
-            'ld-plot',
-            kwargs={'plot_id': 'plot_lat40_26363_lon8_96142',},
-            request=request,
-        )
-
-        data['ldprofile'] = reverse(
-            'ld-profile',
-            kwargs={'profile_id': 'LOC724'},
-            request=request,
-        )
+        data['iso-plot'] = reverse('iso-plot', kwargs={'plot_id': '<PLOT_ID>'}, request=request,)
+        data['iso-profile'] = reverse('iso-profile', kwargs={'profile_id': '<PROFILE_ID>'}, request=request,)
+        data['iso-horizon'] = reverse('iso-horizon', kwargs={'horizon_id': '<HORIZON_ID>'}, request=request, )
+        data['iso-layer'] = reverse('iso-layer', kwargs={'layer_id': '<LAYER_ID>'}, request=request, )
+        data['iso-land-use-observation'] = reverse( 'iso-land-use-observation', kwargs={'profile_id': '<PROFILE_ID>'},  request=request,)
+        
+        data['iso-lab-observation'] = reverse( 'iso-lab-observation', kwargs={'labdata_id': '<LABDATA_ID>', 'parameter': '<PARAMETER>'}, request=request,)
+        data['iso-horizon-observation'] = reverse( 'iso-horizon-observation', kwargs={'horizon_id': '<HORIZON_ID>', 'parameter': '<PARAMETER>'}, request=request,)
+        data['iso-taxonomyvalue'] = reverse('iso-taxonomy-value', kwargs={'taxonomy_id': '<TAXONOMY_ID>', 'value': '<VALUE>'}, request=request,)
 
         return Response(data)
-
 
 router = DefaultRouter()
 router.APIRootView = BackofficeAPIRootView
@@ -79,20 +75,20 @@ router.register(r'hydro-ptf-prediction', HydroPtfPredictionViewSet, basename='hy
 
 
 urlpatterns = [
-    path('ldobservation/<str:profile_id>/land-use/', ldviews.LandUseObservationView.as_view(), name='ld-land-use-observation',),
-    path('ldplots/', ldviews.LDPlotListView.as_view(), name='ld-plot-list',),
-    path('ldplot/<str:plot_id>/', ldviews.LDPlotView.as_view(), name='ld-plot',),
-    path('ldprofile/<str:profile_id>/', ldviews.LDProfileView.as_view(), name='ld-profile',),
-    path('ldhorizon/<str:horizon_id>/', ldviews.LDHorizonView.as_view(), name="ldhorizon",),
-    path('ldlayer/<str:layer_id>/', ldviews.LDLayerView.as_view(), name='ldlayer',),
-    path('ldobservation/<str:labdata_id>/<str:parameter>/', ldviews.LDLabObservationView.as_view(), name='ld-lab-observation',),
-    path('property/<str:code>/', ldviews.LDPropertyView.as_view(), name='ld-property',),
-    path('procedures/<str:taxonomy_id>/<str:code>', ldviews.LDProcedureView.as_view(), name='ld-procedure',),
-    path('ldhorizonobservation/<str:horizon_id>/<str:parameter>/', ldviews.LDHorizonObservationView.as_view(), name='ld-horizon-observation',),
-    path('ldprofiles/', ldviews.LDProfileListView.as_view(), name='ld-profile-list',),
-    path('ldhorizons/', ldviews.LDHorizonListView.as_view(), name='ld-horizon-list',),
-    path('ldlayers/', ldviews.LDLayerListView.as_view(), name='ld-layer-list',),
-    path('ldobservations/', ldviews.LDObservationListView.as_view(), name='ld-observation-list',),
-    path('ldtaxonomy-value/<str:taxonomy_id>/<str:value>/', ldviews.LDTaxonomyValueView.as_view(), name='ldtaxonomy-value',),
+    path('iso-land-use-observation/<str:profile_id>/land-use/', LandUseObservationView.as_view(), name='iso-land-use-observation',),
+    path('iso-plots/', LDPlotListView.as_view(), name='iso-plot-list',),
+    path('iso-plot/<str:plot_id>/', LDPlotView.as_view(), name='iso-plot',),
+    path('iso-profile/<str:profile_id>/', LDProfileView.as_view(), name='iso-profile',),
+    path('iso-horizon/<str:horizon_id>/', LDHorizonView.as_view(), name="iso-horizon",),
+    path('iso-layer/<str:layer_id>/', LDLayerView.as_view(), name='iso-layer',),
+    path('iso-lab-observation/<str:labdata_id>/<str:parameter>/', LDLabObservationView.as_view(), name='iso-lab-observation',),
+    path('iso-property/<str:code>/', LDPropertyView.as_view(), name='iso-property',),
+    path('iso-procedures/<str:taxonomy_id>/<str:code>', LDProcedureView.as_view(), name='iso-procedure',),
+    path('iso-horizon-observation/<str:horizon_id>/<str:parameter>/', LDHorizonObservationView.as_view(), name='iso-horizon-observation',),
+    path('iso-profiles/', LDProfileListView.as_view(), name='iso-profile-list',),
+    path('iso-horizons/', LDHorizonListView.as_view(), name='iso-horizon-list',),
+    path('iso-layers/', LDLayerListView.as_view(), name='iso-layer-list',),
+    path('iso-observations/', LDObservationListView.as_view(), name='iso-observation-list',),
+    path('iso-taxonomy-value/<str:taxonomy_id>/<str:value>/', LDTaxonomyValueView.as_view(), name='iso-taxonomy-value',),
     path('', include(router.urls)),
 ]

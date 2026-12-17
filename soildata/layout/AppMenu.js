@@ -36,22 +36,10 @@ const AppMenu = () => {
         },
         { separator: true },
         {
-            label: 'Tools',
+            label: 'Hydro PTF',
             icon: 'pi pi-briefcase',
-            items: [
-                {
-                    label: 'Base Dataset Configuration',
-                    icon: 'pi pi-wrench',
-                    to: '/configure'
-                },
-                {
-                    label: 'Hydro PTF',
-                    icon: 'pi pi-list',
-                    to: '/hydroptf'
-                }
-            ]
+            to: '/hydroptf'
         }
-
     ];
     const [ model, setModel ] = useState(_model);
     
