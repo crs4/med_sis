@@ -34,7 +34,7 @@ export const doFetch = async ( base_url, endpoint, id, method, payload, cookie) 
 
 export const doFetchBackOffice = async ( endpoint, id, method, payload, cookie) =>  
 { 
-  const ep = endpoint;
+  let ep = endpoint;
   if ( !id && !endpoint.includes("/?"))
     ep += '/';
   return doFetch (process.env.NEXT_PUBLIC_BACKOFFICE_API_BASE_URL, ep , id, method, payload, cookie)

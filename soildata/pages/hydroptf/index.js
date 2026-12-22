@@ -316,7 +316,7 @@ export default function Page()  {
   const generatePtfGraphData = (data) => {
     if ( data ) {
       const points = []
-      const max = 0;
+      let max = 0;
       data.forEach((elem) => {
         points.push ( { x: -elem.Pot , y: elem.Volumetric } )
         if ( max < elem.Volumetric )

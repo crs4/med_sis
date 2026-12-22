@@ -1,9 +1,10 @@
-FROM node:lts-alpine3.22
+FROM node:24-alpine3.22
 
 WORKDIR /app
 
 COPY soildata .
 COPY .env .
+
 
 RUN npm install
 RUN npm run build

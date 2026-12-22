@@ -4,7 +4,7 @@ import { UploadService } from '../service/uploads';
 
 export const validateXLSFilePtfElaboration = async (file, withBulk) => {
   try {
-    const dataJSON = { "filename" : file }
+    let dataJSON = { "filename" : file }
     /// const cfields = ['Sample_ID','SAND','CLAY','OC','BD']
     let workbook = new ExcelJS.Workbook();
     const blob = new Blob([file], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8' });

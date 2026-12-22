@@ -548,7 +548,7 @@ export default function Page()  {
       const fielddObj =  { };
       fielddObj[selected.data.name] = selectedValue;
       const response = await ProfileService.patch( document.cookie, selectedId, fielddObj, selected.data.ep);
-      const nvalue = selectedValue;
+      let nvalue = selectedValue;
       if ( selected.data.taxonomy )
         nvalue = selectedValue.substring(selectedValue.lastIndexOf(':')+1)
       if ( selected.data.id && selected.key )
@@ -753,7 +753,7 @@ export default function Page()  {
                 )}
                 {( filled > 0 ) && (
                 <>
-                <h6 className={className1}>{t('FILLED_FIELD')}:</h6> <h6 className={className2}>{filled}</h6>
+                <h6 className={className1}>{t('FILLED')}:</h6> <h6 className={className2}>{filled}</h6>
                 </>
                 )}
                 <h6 className={className1}>Munsell Colours:</h6>

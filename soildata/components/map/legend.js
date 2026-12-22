@@ -51,7 +51,7 @@ const MapLegend = ({ legend, data, position }) => {
   useEffect(() => {
     if (!map  || !data || (legend && legend.current)) 
       return;
-    const _legend = [];
+    let _legend = [];
     if ( data.pointsFilter )  {
       _legend = {
         name: "Points Filtering ",

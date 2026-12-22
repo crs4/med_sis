@@ -96,8 +96,8 @@ export default function ValidateDataset( { isIndicators, dataset, setDataset }) 
           uB = ft.properties.upper,
           lB = ft.properties.lower !== null ? ft.properties.lower: lA,
           l = ( lA > lB ) ? lB : lA,
-          u = ( uA > uB ) ? uA : uB,
-          perc = 0; 
+          u = ( uA > uB ) ? uA : uB;
+    let perc = 0; 
     
     if ( (l - u) > 0 )   
       perc = (l-u)/(lA-uA)
@@ -110,7 +110,7 @@ export default function ValidateDataset( { isIndicators, dataset, setDataset }) 
       if ( !points || !points.features )
         return []
       let array = [];
-      const median = null
+      let median = null
       points.features.forEach( ft => {
         if ( ft.properties && ft.properties.value && !isNaN( parseFloat( ft.properties.value ) ) )                
           array.push( parseFloat( ft.properties.value ) )

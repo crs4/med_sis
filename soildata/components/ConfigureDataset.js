@@ -98,14 +98,14 @@ export default function ConfigureDataset( { isIndicators, dataset, setDataset } 
   const [infoTypes, setInfoTypes] = useState(null);
 
   const formatDate = (value) => {
-    const date = new Date(value).toJSON()
+    let date = new Date(value).toJSON()
     date = date.substring(0,10)
     return date
   };
 
   /* This reads the taxonomy's description  */
   const GetInfo = ( id, list) => {
-    const info = ""
+    let info = ""
     if ( list && id )
       try {
         const e = list.filter( (i) => i.id === id )
@@ -406,9 +406,9 @@ export default function ConfigureDataset( { isIndicators, dataset, setDataset } 
       setIsWorking(false);
       if ( response && response.ok && response.data && response.data.features ){
         const labdata_points = response.data;
-        const new_points = []
+        let new_points = []
         /////// filter feature properties  
-        const elemA = null, elemB = null
+        let elemA = null, elemB = null
         labdata_points.features.forEach ( (ft) =>  {
           if ( ft.properties )  {
             /// set base attributes
@@ -712,7 +712,7 @@ export default function ConfigureDataset( { isIndicators, dataset, setDataset } 
       const _user = await UserService.getProfile(document.cookie);
       if ( !_user || !_user.access_token || ( _user.forbidden !== null && _user.forbidden) )
         router.push(`/401`);
-      const list = [];
+      let list = [];
       setUser(_user) 
       console.log(_user) 
       if ( dataset.context === ProfileService.DATASET_CONTEXT.AOI_SOIL_INDICATOR ) 
