@@ -24,7 +24,7 @@ LAYERS=(
   gravel gypsum hydraulic_conductivity_at_saturation lead lead_relative_content
   litter_layer_cover manganese mercury n_total nh4 nichel no3 organic_carbon
   organic_matter oxygen_availability_for_roots p_p_threshold packing_density 
-  perennial_vegetation_cover ph_h2o_bacterial_diversity ph_h2o_fungal 
+  perennial_vegetation_cover ph_h2o_bacterial_activity ph_h2o_fungal 
   ph_h2o_metal_toxicity ph_h2o_microbial_carbon ph_h2o_microbial_diversity
   ph_h2o_organic_decomposition ph_h2o_phosphorus ph_h2o_plant_growth 
   ph_h2o_soil_salinity ph_h2o_som_for_grassland plant_available_water_capacity

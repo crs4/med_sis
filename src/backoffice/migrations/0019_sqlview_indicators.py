@@ -7,6 +7,7 @@ SQL_CREATE = f"""
 -- 
 
 DROP VIEW IF EXISTS cryptogram_cover CASCADE;
+DROP VIEW IF EXISTS ph_h2o_bacterial_diversity CASCADE;
 
 --18) Cryptogam Cover (percentage)
 CREATE OR REPLACE VIEW cryptogam_cover AS
@@ -35,12 +36,18 @@ CREATE OR REPLACE VIEW cryptogam_cover AS
 FROM public.point_general a JOIN public.land_use b ON a.id = b.id; 
 ALTER VIEW IF EXISTS cryptogam_cover OWNER TO backoffice;
 
-
-
+CREATE OR REPLACE VIEW ph_h2o_bacterial_activity AS
+  SELECT a.id, a.point_id, a.point_type, a.date, a.upper, a.lower, a.survey_m_id, a.horizon, a.project, NULL as method,
+    a.ph_h2o as value, 
+    'unitless' AS unit, 
+    a.geom   
+  FROM public.labdata_geo a;
+  ALTER VIEW IF EXISTS ph_h2o_bacterial_activity OWNER TO backoffice;
 
 """
 SQL_DROP = f""" 
-DROP VIEW IF EXISTS cryptogam_cover CASCADE;                                                                                                                   
+DROP VIEW IF EXISTS cryptogam_cover CASCADE;
+DROP VIEW IF EXISTS ph_h2o_bacterial_diversity CASCADE;                                                                                                                  
 
 """
 
